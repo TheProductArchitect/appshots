@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "AppShots is a free, open-source App Store screenshot generator. " +
     "Learn how to contribute — no backend, no sign-up, just open source.",
+  alternates: { canonical: "https://theproductarchitect.github.io/appshots/about/" },
 };
 
 const GITHUB_URL = "https://github.com/TheProductArchitect/appshots";
