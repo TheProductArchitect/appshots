@@ -38,6 +38,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Use it from an AI app
+
+The [AppShots MCP server](mcp/README.md) lets Claude, Cursor and other AI apps make the same images from a request like "make my App Store screenshots". It runs on your computer and uploads nothing.
+
 ## Tech stack
 
 | | |
@@ -81,4 +85,4 @@ Good bets: new device frames, new export dimensions, accessibility improvements,
 
 ## License
 
-MIT
+[MIT](LICENSE)
