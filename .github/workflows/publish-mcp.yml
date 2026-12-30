@@ -1,0 +1,39 @@
+# Lists the MCP server in the official MCP registry when mcp/server.json changes on main.
+# Publish the matching npm version first (cd mcp && npm publish). This waits up to 10 minutes for it.
+name: Publish to MCP registry
+
+on:
+  push:
+    branches: [main]
+    paths: [mcp/server.json, .github/workflows/publish-mcp.yml]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # signs in to the registry as this repository, so no secret is stored
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.63
+      MCP_PUBLISHER_SHA256: f941fe70294f400d98705b584c889d68172409eca22b392cc1e0a59eaf2ae043
+    defaults:
+      run:
+        working-directory: mcp
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --output publisher.tar.gz \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${MCP_PUBLISHER_SHA256}  publisher.tar.gz" | sha256sum --check
+          tar xzf publisher.tar.gz mcp-publisher
+
+      - name: Wait for the npm version in server.json
+        run: ./mcp-publisher wait-for-npm --timeout=10m server.json
+
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
