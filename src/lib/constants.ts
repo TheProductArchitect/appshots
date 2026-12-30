@@ -7,7 +7,7 @@ export const EXPORT_DIMENSIONS: ExportDimension[] = [
   { id: 'ios-69',    name: 'iPhone 6.9" (16 Pro Max)', width: 1320, height: 2868, platform: 'ios', type: 'screenshot', device: 'iphone', required: true,  notes: 'Required — covers iPhone 16 Pro Max & 16 Plus' },
   { id: 'ios-67',    name: 'iPhone 6.7" (15 Pro Max)', width: 1290, height: 2796, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'iPhone 15 Pro Max, 14 Pro Max' },
   { id: 'ios-65',    name: 'iPhone 6.5" (14 Plus)',    width: 1284, height: 2778, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'iPhone 14 Plus, 13 Pro Max, 12 Pro Max' },
-  { id: 'ios-61',    name: 'iPhone 6.1" (16)',         width: 1179, height: 2556, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'iPhone 16, 15, 14, 13, 12, 11, XR — most popular display class' },
+  { id: 'ios-61',    name: 'iPhone 6.1" (16)',         width: 1179, height: 2556, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'iPhone 16, 15, 15 Pro, 14 Pro' },
   { id: 'ios-55',    name: 'iPhone 5.5" (8 Plus)',     width: 1242, height: 2208, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'Legacy — covers iPhone 8 Plus, 7 Plus, 6s Plus still on the store' },
   { id: 'ios-47',    name: 'iPhone 4.7" (SE 3rd gen)', width: 750,  height: 1334, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'iPhone SE (3rd gen), iPhone 8, 7, 6s' },
 

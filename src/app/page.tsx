@@ -165,7 +165,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
           <div>
             <h1 className="text-base font-extrabold lowercase tracking-tight text-gray-900">
-              app store icons.
+              appshots.
             </h1>
             <p className="text-xs text-gray-400 lowercase hidden sm:block">free · open source · zero backend</p>
           </div>
