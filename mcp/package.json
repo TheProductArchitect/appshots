@@ -1,0 +1,59 @@
+{
+  "name": "@venugopinath/appshots-mcp",
+  "version": "0.1.0",
+  "description": "Free MCP server that turns app screenshots into App Store and Google Play images, on your own computer.",
+  "mcpName": "io.github.TheProductArchitect/appshots",
+  "type": "module",
+  "bin": {
+    "appshots-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.15"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outfile=dist/index.js",
+    "test": "npm run build && vitest run",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "app-store",
+    "google-play",
+    "screenshots",
+    "screenshot-generator",
+    "ios",
+    "android",
+    "ipad",
+    "aso"
+  ],
+  "author": "Venu Gopinath Nukavarapu (https://venugopinath.me)",
+  "license": "MIT",
+  "homepage": "https://theproductarchitect.github.io/appshots/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheProductArchitect/appshots.git",
+    "directory": "mcp"
+  },
+  "bugs": "https://github.com/TheProductArchitect/appshots/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.2",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

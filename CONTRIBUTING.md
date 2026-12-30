@@ -39,6 +39,18 @@ public/           static assets (robots.txt, og-image.svg)
 
 The key file is `canvasRenderer.ts`. All rendering logic (device frames, text layout, background images, feature graphics) lives there. If you're adding a new template or device type, start there.
 
+## The MCP server
+
+`mcp/` is a small npm package that lets AI apps make screenshots. It reuses `canvasRenderer.ts` and `constants.ts`, so a new device frame or size works in both places.
+
+```bash
+cd mcp
+npm install
+npm test          # builds it, then uses it the way an AI app does
+```
+
+It has the same rule as the website: everything runs on the user's computer, with no network calls.
+
 ## How to submit a PR
 
 1. Fork the repo and create a branch: `git checkout -b feat/your-thing`
