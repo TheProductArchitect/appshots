@@ -476,7 +476,7 @@ function ComplianceNotice({ device, selectedIds }: { device: DeviceCategory; sel
       'PNG or JPEG, max 500 MB per file.',
       'At most 10 screenshots per size class.',
       'No transparency on app icons.',
-      '6.9" required in App Store Connect; 5.5" recommended for legacy device coverage.',
+      '6.1" required in App Store Connect; 6.9" recommended for large iPhones.',
     ],
     android: [
       'PNG or JPEG, no animated GIFs.',
@@ -486,7 +486,7 @@ function ComplianceNotice({ device, selectedIds }: { device: DeviceCategory; sel
     ],
     ipad: [
       'Use separate screenshots from iPhone — iPad has its own slots.',
-      '12.9" iPad Pro screenshots required for iPad-compatible apps.',
+      '13" iPad screenshots required for apps that run on iPad.',
       'Landscape optional but recommended.',
     ],
   };
