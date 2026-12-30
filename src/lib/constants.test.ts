@@ -22,9 +22,9 @@ describe('EXPORT_DIMENSIONS', () => {
 
   it('required iOS screenshot sizes are present', () => {
     const ids = EXPORT_DIMENSIONS.map(d => d.id);
-    expect(ids).toContain('ios-69');   // 6.9" — required by Apple for modern submissions
+    expect(ids).toContain('ios-69');   // 6.9" — recommended for large iPhones
     expect(ids).toContain('ios-55');   // 5.5" — legacy size, still listed but not required
-    expect(ids).toContain('ios-ipad'); // 12.9" iPad — required for iPad apps
+    expect(ids).toContain('ios-ipad'); // 12.9" iPad — also accepted for 13"
   });
 
   it('required Android sizes are present', () => {
@@ -94,6 +94,13 @@ describe('EXPORT_DIMENSIONS', () => {
     expect(dim!.platform).toBe('ios');
     expect(dim!.device).toBe('ipad');
     expect(dim!.type).toBe('screenshot');
+  });
+
+  it("only Apple's required screenshot sizes are marked required", () => {
+    const required = EXPORT_DIMENSIONS
+      .filter(d => d.platform === 'ios' && d.type === 'screenshot' && d.required)
+      .map(d => d.id);
+    expect(required).toEqual(['ios-61', 'ios-ipad-13']);
   });
 
   it('ios-55 is not marked required (legacy size)', () => {
