@@ -456,6 +456,10 @@ export default function Home() {
             github ↗
           </a>
           <span className="text-gray-200">·</span>
+          <a href="https://theproductarchitect.github.io/appshots/sizes/" className="text-xs text-gray-300 hover:text-gray-600 lowercase transition-colors">
+            screenshot sizes
+          </a>
+          <span className="text-gray-200">·</span>
           <a href="https://theproductarchitect.github.io/appshots/about/" className="text-xs text-gray-300 hover:text-gray-600 lowercase transition-colors">
             about
           </a>
