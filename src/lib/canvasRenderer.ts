@@ -281,6 +281,18 @@ async function renderFeatureGraphic(
   ctx.restore();
 }
 
+const headlineFont = (size: number) => `900 ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+
+/** Largest size, from `max` down to `min`, that keeps the text to 3 lines and every word inside the width. */
+function fitHeadline(ctx: CanvasRenderingContext2D, text: string, width: number, max: number, min: number): number {
+  for (let size = max; size > min; size *= 0.95) {
+    ctx.font = headlineFont(size);
+    const lines = getWrappedLines(ctx, text, width);
+    if (lines.length <= 3 && lines.every(line => ctx.measureText(line).width <= width)) return size;
+  }
+  return min;
+}
+
 // ─── Main portrait creative renderer ─────────────────────────────────────
 
 async function renderPortraitCreative(
@@ -311,26 +323,26 @@ async function renderPortraitCreative(
   }
 
   // Headline
-  const headlineSize = Math.max(18, 62 * scale);
-  ctx.font = `900 ${headlineSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
   ctx.fillStyle = textColor;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
   const maxTextW = W - pad * 2;
   const headline = screenshot.headline || 'your headline.';
+  const headlineSize = fitHeadline(ctx, headline, maxTextW, Math.max(18, 108 * scale), Math.max(18, 62 * scale));
+  ctx.font = headlineFont(headlineSize);
   const headlineLines = getWrappedLines(ctx, headline, maxTextW);
-  const lineH = headlineSize * 1.22;
+  const lineH = headlineSize * 1.15;
   headlineLines.forEach((line, i) => ctx.fillText(line, W / 2, y + i * lineH));
   y += headlineLines.length * lineH + 12 * scale;
 
   // Subtitle
   if (screenshot.subtitle) {
-    const subSize = Math.max(12, 27 * scale);
+    const subSize = Math.max(12, 46 * scale);
     ctx.font = `500 ${subSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
     ctx.fillStyle = screenshot.textColor === 'light' ? 'rgba(255,255,255,0.72)' : '#6b7280';
     const subLines = getWrappedLines(ctx, screenshot.subtitle, maxTextW);
     subLines.forEach((line, i) => ctx.fillText(line, W / 2, y + i * subSize * 1.4));
-    y += subLines.length * subSize * 1.4 + 12 * scale;
+    y += subLines.length * subSize * 1.4 + 24 * scale;
   }
 
   // Device mockup — position slider moves the whole frame up/down
