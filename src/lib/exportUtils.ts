@@ -2,7 +2,17 @@ import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 import { Screenshot, DeviceCategory } from './types';
 import { EXPORT_DIMENSIONS } from './constants';
+import { encodeOpaquePng } from './png';
 import { renderCreative } from './canvasRenderer';
+
+async function toPng(canvas: HTMLCanvasElement, dimensionId: string): Promise<Blob | null> {
+  const ctx = canvas.getContext('2d');
+  // Google asks for a 32-bit PNG for the Play Store icon, and older browsers can't compress here.
+  if (!ctx || dimensionId === 'android-icon' || typeof CompressionStream === 'undefined') {
+    return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  }
+  return encodeOpaquePng(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+}
 
 export async function exportCategory(
   screenshots: Screenshot[],
@@ -33,9 +43,7 @@ export async function exportCategory(
         dim.type === 'feature_graphic'
       );
 
-      const blob = await new Promise<Blob | null>(resolve =>
-        canvas.toBlob(resolve, 'image/png')
-      );
+      const blob = await toPng(canvas, dim.id);
       if (!blob) continue;
 
       const folder = dim.platform === 'ios' ? ios : android;
