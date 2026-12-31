@@ -480,7 +480,7 @@ function ComplianceNotice({ device, selectedIds }: { device: DeviceCategory; sel
       'PNG or JPEG, max 500 MB per file.',
       'At most 10 screenshots per size class.',
       'No transparency on app icons.',
-      '6.1" required in App Store Connect; 6.9" recommended for large iPhones.',
+      'App Store Connect requires 6.1", plus 6.9" or 6.5".',
     ],
     android: [
       'PNG or JPEG, no animated GIFs.',

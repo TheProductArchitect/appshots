@@ -4,7 +4,7 @@ export const EXPORT_DIMENSIONS: ExportDimension[] = [
   // ─── iPhone ──────────────────────────────────────────────────────────────
   // Apple requires the medium Dynamic Island size (6.1"/6.3") and scales it for other iPhones
   { id: 'ios-icon',  name: 'App Store Icon',           width: 1024, height: 1024, platform: 'ios', type: 'icon',       device: 'iphone', required: true },
-  { id: 'ios-69',    name: 'iPhone 6.9" (16 Pro Max)', width: 1320, height: 2868, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'Recommended — iPhone 18, 17 and 16 Pro Max' },
+  { id: 'ios-69',    name: 'iPhone 6.9" (16 Pro Max)', width: 1320, height: 2868, platform: 'ios', type: 'screenshot', device: 'iphone', required: true, notes: 'Required, unless you upload 6.5" — iPhone 18, 17 and 16 Pro Max' },
   { id: 'ios-67',    name: 'iPhone 6.7" (15 Pro Max)', width: 1290, height: 2796, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'iPhone 15 Pro Max, 14 Pro Max' },
   { id: 'ios-65',    name: 'iPhone 6.5" (14 Plus)',    width: 1284, height: 2778, platform: 'ios', type: 'screenshot', device: 'iphone', required: false, notes: 'iPhone 14 Plus, 13 Pro Max, 12 Pro Max' },
   { id: 'ios-61',    name: 'iPhone 6.1" (16)',         width: 1179, height: 2556, platform: 'ios', type: 'screenshot', device: 'iphone', required: true,  notes: 'Required — iPhone 16, 15, 15 Pro, 14 Pro' },

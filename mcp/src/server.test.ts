@@ -49,9 +49,10 @@ test.each(['iphone', 'ipad', 'android'])('makes every %s size at its exact pixel
   }
 }, 40_000);
 
-test('makes only the required size by default', async () => {
+test('makes only the required sizes by default', async () => {
   const { text } = await make({});
-  expect(text).toMatch(/^Made 1 image:/);
+  expect(text).toMatch(/^Made 2 images:/);
+  expect(text).toContain('1320x2868');
   expect(text).toContain('1179x2556');
 });
 
