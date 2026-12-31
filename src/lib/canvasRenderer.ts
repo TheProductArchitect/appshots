@@ -221,37 +221,45 @@ async function renderFeatureGraphic(
   // Left half: logo + text
   const rightZoneX = W * 0.5;
   ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-
-  let y = H * 0.28;
-
-  if (logoImg) {
-    const logoSize = 52 * scale;
-    ctx.save();
-    roundedRect(ctx, pad, y - logoSize / 2, logoSize, logoSize, 10 * scale);
-    ctx.clip();
-    ctx.drawImage(logoImg, pad, y - logoSize / 2, logoSize, logoSize);
-    ctx.restore();
-    y += logoSize / 2 + 18 * scale;
-  }
 
   const headlineSize = Math.max(16, 38 * scale);
-  ctx.font = `900 ${headlineSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-  ctx.fillStyle = textColor;
+  const headlineFont = `900 ${headlineSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  const subSize = Math.max(11, 20 * scale);
+  const subFont = `500 ${subSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
   const maxTextW = rightZoneX - pad * 1.8;
-  const headline = screenshot.headline || 'your headline.';
-  const hLines = getWrappedLines(ctx, headline, maxTextW);
   const lineH = headlineSize * 1.22;
+  const subLineH = subSize * 1.4;
+  const logoSize = 52 * scale;
+
+  ctx.font = headlineFont;
+  const hLines = getWrappedLines(ctx, screenshot.headline || 'your headline.', maxTextW);
+  ctx.font = subFont;
+  const subLines = getWrappedLines(ctx, screenshot.subtitle, maxTextW);
+
+  // Start at the usual height, or higher when the text would run off the bottom
+  const textH = hLines.length * lineH + 8 * scale + subLines.length * subLineH;
+  const blockH = textH + (logoImg ? logoSize + 18 * scale : 0);
+  const usualY = H * 0.28 - (logoImg ? logoSize / 2 : 0);
+  let y = Math.max(24 * scale, Math.min(usualY, H - 40 * scale - blockH));
+
+  if (logoImg) {
+    ctx.save();
+    roundedRect(ctx, pad, y, logoSize, logoSize, 10 * scale);
+    ctx.clip();
+    ctx.drawImage(logoImg, pad, y, logoSize, logoSize);
+    ctx.restore();
+    y += logoSize + 18 * scale;
+  }
+
   ctx.textBaseline = 'top';
+  ctx.font = headlineFont;
+  ctx.fillStyle = textColor;
   hLines.forEach((line, i) => ctx.fillText(line, pad, y + i * lineH));
   y += hLines.length * lineH + 8 * scale;
 
-  if (screenshot.subtitle) {
-    const subSize = Math.max(11, 20 * scale);
-    ctx.font = `500 ${subSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-    ctx.fillStyle = screenshot.textColor === 'light' ? 'rgba(255,255,255,0.72)' : '#6b7280';
-    ctx.fillText(screenshot.subtitle, pad, y);
-  }
+  ctx.font = subFont;
+  ctx.fillStyle = screenshot.textColor === 'light' ? 'rgba(255,255,255,0.72)' : '#6b7280';
+  subLines.forEach((line, i) => ctx.fillText(line, pad, y + i * subLineH));
 
   // Right half: device mockup (tall, cropped to show top of the app)
   const deviceW = H * 0.48;
