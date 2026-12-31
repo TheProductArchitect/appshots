@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "What screenshot sizes does the App Store require?",
-    a: "Apple requires at least one screenshot for the medium iPhone with Dynamic Island (1179 × 2556 or 1206 × 2622 pixels). If your app runs on iPad, it also requires one for the 13-inch iPad (2064 × 2752 or 2048 × 2732).",
+    a: "Apple requires at least one screenshot for the medium iPhone with Dynamic Island (1179 × 2556 or 1206 × 2622 pixels). It also asks for the 6.5-inch iPhone (1284 × 2778 or 1242 × 2688), unless you provide the large iPhone with Dynamic Island (1320 × 2868, 1290 × 2796 or 1260 × 2736). If your app runs on iPad, it also requires one for the 13-inch iPad (2064 × 2752 or 2048 × 2732).",
   },
   {
     q: "Do I need a screenshot for every iPhone size?",
@@ -65,7 +65,7 @@ export default function SizesPage() {
           <h1 className="text-4xl font-bold text-gray-900 tracking-tight mb-4">{title}</h1>
           <p className="text-lg text-gray-500 leading-relaxed">
             Checked against <a className={link} href={APPLE}>Apple&apos;s</a> and{" "}
-            <a className={link} href={GOOGLE}>Google&apos;s</a> pages on 30 December 2026.
+            <a className={link} href={GOOGLE}>Google&apos;s</a> pages on 31 December 2026.
           </p>
         </section>
 
@@ -97,7 +97,7 @@ export default function SizesPage() {
                     <td className="py-2 pr-4">{DEVICE_LABELS[d.device]}</td>
                     <td className="py-2 pr-4">{d.name}</td>
                     <td className="py-2 pr-4 whitespace-nowrap">{d.width} × {d.height}</td>
-                    <td className="py-2">{d.required ? (d.device === "ipad" ? "If it runs on iPad" : "Yes") : "No"}</td>
+                    <td className="py-2">{d.required ? (d.device === "ipad" ? "If it runs on iPad" : d.id === "ios-69" ? "Yes, or 6.5\"" : "Yes") : "No"}</td>
                   </tr>
                 ))}
               </tbody>

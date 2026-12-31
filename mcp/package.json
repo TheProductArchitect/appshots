@@ -1,6 +1,6 @@
 {
   "name": "@venugopinath/appshots-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Free MCP server that turns app screenshots into App Store and Google Play images, on your own computer.",
   "mcpName": "io.github.TheProductArchitect/appshots",
   "type": "module",
