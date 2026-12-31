@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
@@ -59,6 +59,26 @@ test('makes one feature graphic for a set of Android screenshots', async () => {
   const { text } = await make({ device: 'android', screenshots: [{ path: shot, headline: 'One' }, { path: shot, headline: 'Two' }] });
   expect(text.match(/android-feature/g)).toHaveLength(1);
   expect(text.match(/android-phone/g)).toHaveLength(2);
+});
+
+test('keeps long text on the feature graphic beside the phone and inside the picture', async () => {
+  const draw = async (headline: string, subtitle?: string) => {
+    const out = join(folder, crypto.randomUUID());
+    const result = await make({ device: 'android', sizes: ['android-feature'], screenshots: [{ path: shot, headline, subtitle }], output_dir: out });
+    expect(result.error, result.text).toBe(false);
+    const [file] = await readdir(join(out, 'android-feature'));
+    const canvas = createCanvas(1024, 500);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(await loadImage(join(out, 'android-feature', file)), 0, 0);
+    return (x: number, y: number, w: number, h: number) => Buffer.from(ctx.getImageData(x, y, w, h).data);
+  };
+  const plain = await draw('Hi');
+  const long = await draw('Plan every single week with your whole family and never miss anything again ok', 'Shared lists, gentle reminders and one calm calendar that everybody at home can read and change together, even offline.');
+  expect(long(0, 0, 480, 500).equals(plain(0, 0, 480, 500))).toBe(false);
+  // Nothing in the gap before the phone, to its right, or along the top and bottom edges.
+  for (const [x, y, w, h] of [[480, 0, 120, 500], [940, 0, 84, 500], [0, 0, 480, 20], [0, 480, 480, 20]] as const) {
+    expect(long(x, y, w, h).equals(plain(x, y, w, h)), `text at ${x},${y}`).toBe(true);
+  }
 });
 
 test('never replaces files unless asked', async () => {
