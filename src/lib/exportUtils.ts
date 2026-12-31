@@ -3,6 +3,7 @@ import { saveAs } from 'file-saver';
 import { Screenshot, DeviceCategory } from './types';
 import { EXPORT_DIMENSIONS } from './constants';
 import { renderCreative } from './canvasRenderer';
+import { exportFileName } from './fileName';
 
 export async function exportCategory(
   screenshots: Screenshot[],
@@ -19,9 +20,6 @@ export async function exportCategory(
 
   for (let i = 0; i < screenshots.length; i++) {
     const shot = screenshots[i];
-    const safeName = shot.headline
-      ? shot.headline.replace(/[^a-z0-9]/gi, '_').slice(0, 24).replace(/_+$/, '')
-      : `screen_${i + 1}`;
 
     for (const dim of dims) {
       const canvas = document.createElement('canvas');
@@ -39,8 +37,7 @@ export async function exportCategory(
       if (!blob) continue;
 
       const folder = dim.platform === 'ios' ? ios : android;
-      const typePrefix = dim.type === 'icon' ? 'icon' : dim.type === 'feature_graphic' ? 'feature' : dim.name.replace(/ /g, '_');
-      folder.file(`${device}/${typePrefix}_${safeName}.png`, blob);
+      folder.file(`${device}/${exportFileName(dim, i, shot.headline)}`, blob);
     }
   }
 
