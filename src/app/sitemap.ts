@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 const BASE_URL = "https://theproductarchitect.github.io/appshots";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/sizes/", "/about/"].map(path => ({
+  return ["/", "/sizes/", "/feature-graphic/", "/about/"].map(path => ({
     url: BASE_URL + path,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

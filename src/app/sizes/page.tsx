@@ -76,6 +76,9 @@ export default function SizesPage() {
               <p className="text-gray-600 leading-relaxed">{a}</p>
             </div>
           ))}
+          <p className="text-gray-600">
+            More on the <Link className={link} href="/feature-graphic/">Google Play feature graphic</Link>.
+          </p>
           <Link href="/" className="inline-block rounded-xl bg-gray-900 px-5 py-3 text-sm font-bold text-white">
             Make your screenshots
           </Link>
